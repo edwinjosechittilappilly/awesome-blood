@@ -109,7 +109,7 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 
 Open `http://127.0.0.1:4173`. The build reads the reviewed listings above, the [live Blood Watch snapshot](https://blood-watch.kit-langton.workers.dev/data/latest.json), and public GitHub repositories tagged `awesome-blood-list`. GitHub Search may cap topic results at 1,000. Use `GH_TOKEN` if you hit the unauthenticated API limit. `--watch` and `--tagged` accept local JSON files for an offline build.
 
-To publish, set **Settings → Pages → Source** to **GitHub Actions** and run **Build the directory**. The workflow rebuilds every six hours and after changes to `main`. The hosted submission form opens a prefilled GitHub issue. Neither the site nor the workflow modifies anyone’s repository topics.
+To publish, set **Settings → Pages → Source** to **GitHub Actions** and run **Build the directory**. The workflow rebuilds every six hours and after changes to the default branch. The hosted submission form opens a prefilled GitHub issue. Neither the site nor the workflow modifies anyone’s repository topics.
 
 ## License
 
