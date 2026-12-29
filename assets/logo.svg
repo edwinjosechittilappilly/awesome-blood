@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Awesome Blood logo</title>
+  <rect x="2" y="2" width="124" height="124" rx="30" fill="#190e16" stroke="#663344" stroke-width="2"/>
+  <path fill="#ff465f" d="M64 15c8 15 31 34 31 56a31 31 0 1 1-62 0c0-22 23-41 31-56Z"/>
+  <g stroke="#190e16" stroke-width="2.5" stroke-linejoin="round">
+    <path fill="#fff5f2" d="m64 47 22 13-22 13-22-13Z"/>
+    <path fill="#ffc1c6" d="m42 60 22 13v25L42 85Z"/>
+    <path fill="#ff8292" d="m86 60-22 13v25l22-13Z"/>
+    <path fill="none" stroke-linecap="round" d="m52 54 22 13m-26 8 8 5"/>
+  </g>
+</svg>
