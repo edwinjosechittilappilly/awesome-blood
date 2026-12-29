@@ -1,0 +1,107 @@
+namespace catalog
+
+@derive(std.Json)
+struct WatchRepo { name: str, description: str, archived: bool }
+
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+struct Watch { captured_at: str, repos: Vec<WatchRepo> }
+
+@derive(std.Json)
+struct TaggedRepo { full_name: str, description: Option<str> }
+
+@derive(std.Json)
+struct SearchPage { incomplete_results: bool, items: Vec<TaggedRepo> }
+
+@derive(std.Json)
+struct Entry { name: str, url: str, repo: str, description: str, category: str, source: str }
+
+@derive(std.Json)
+@std.Json(rename_all: "camelCase")
+struct Directory { entries: Vec<Entry>, blood_watch_snapshot: str, repository: str }
+
+enum Invalid { Entry, Repository, Timestamp, Search }
+
+fn category_for(line: str) -> str {
+    match line {
+        "### Web and APIs" => "Web & APIs"
+        "### Model Context Protocol (MCP)" => "MCP"
+        "### Data and storage" => "Data & storage"
+        "### UI and developer tools" => "UI & developer tools"
+        "### Community apps and tools" => "Apps"
+        "### Official command-line apps" => "Apps"
+        _ => ""
+    }
+}
+
+fn reviewed(line: str, category: str, official_section: bool) -> Entry fails { Invalid } {
+    let name = std.text.split_once(line[3..line.len()], "](") catch { _ => fail .Entry }
+    let link = std.text.split_once(name.after, ")") catch { _ => fail .Entry }
+    let detail = std.text.split_once(link.after, ": ") catch { _ => fail .Entry }
+    if !link.before.starts_with("https://") || detail.after.is_empty() { fail .Entry }
+    let base = link.before.split("?")[0].split("#")[0]
+    let segments = base.split("/")
+    let repo = if base.starts_with("https://github.com/") && segments.len() >= 5 {
+        "${segments[3]}/${segments[4]}"
+    } else { "" }
+    let source = if official_section || detail.before == " (official)" { "Official" } else { "Reviewed" }
+    Entry { name: name.before, url: link.before, repo, description: detail.after, category: category.clone(), source }
+}
+
+fn add_discovered(mut entries: std.BTreeMap<str, Entry>, repo: str, description: str, source: str) fails { Invalid } {
+    let parts = repo.split("/")
+    if parts.len() != 2 || parts[0].is_empty() || parts[1].is_empty() || parts[1] == "." || parts[1] == ".." { fail .Repository }
+    for i in 0..repo.len() {
+        let b = repo.byte(i)
+        if !std.text.is_ascii_alnum(b) && b != '-' && b != '_' && b != '.' && b != '/' { fail .Repository }
+    }
+    let url = "https://github.com/$repo"
+    entries.insert(std.text.ascii_lower_str(url), Entry { name: parts[1].clone(), url, repo: repo.clone(), description: description.clone(), category: "Unclassified", source: source.clone() })
+}
+
+fn priority(source: str) -> str {
+    match source {
+        "Reviewed" => "0"
+        "Official" => "1"
+        "Tagged" => "2"
+        _ => "3"
+    }
+}
+
+pub fn main() fails { Invalid, std.sys.IoError, std.Malformed, std.json.Bad } {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        let watch = std.json.decode<Watch>(std.sys.Fs.read_text(args[0])?)?
+        if watch.captured_at.len() < 20 || !watch.captured_at.ends_with("Z") { fail .Timestamp }
+        let pages = std.json.decode<Vec<SearchPage>>(std.sys.Fs.read_text(args[1])?)?
+        let listings = std.BTreeMap<str, Entry>.new()
+        for row in watch.repos {
+            if !row.archived { add_discovered(mut listings, row.name, row.description, "Indexed")? }
+        }
+        for page in pages {
+            if page.incomplete_results { fail .Search }
+            for row in page.items { add_discovered(mut listings, row.full_name, row.description ?? "", "Tagged")? }
+        }
+        let category = ""
+        let official = false
+        let readme = std.sys.Fs.read_text("README.md")?
+        for line in readme.split("\n") {
+            if line.starts_with("##") {
+                category = category_for(line)
+                official = line == "### Official command-line apps"
+            } else if !category.is_empty() && line.starts_with("- [") {
+                let entry = reviewed(line, category, official)?
+                let base = entry.url.split("?")[0].split("#")[0]
+                let root = "https://github.com/${entry.repo}"
+                let key = if !entry.repo.is_empty() && (base == root || base == "$root/") { root } else { entry.url.clone() }
+                listings.insert(std.text.ascii_lower_str(key), entry)
+            }
+        }
+        let entries = Vec<Entry>.new()
+        for (_, item) in listings.entries_cloned() { entries.push(item.clone()) }
+        entries.sort_by_key(|entry| "${priority(entry.source)}${std.text.ascii_lower_str(entry.name)}\n${entry.url}")
+        let repo = std.os.env("GITHUB_REPOSITORY") ?? ""
+        let output = std.json.encode(Directory { entries, blood_watch_snapshot: watch.captured_at, repository: repo })
+        std.sys.Stdio.write_out(output)?
+    }
+}

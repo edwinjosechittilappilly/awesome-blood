@@ -100,14 +100,13 @@ If you own a public Blood project on GitHub, edit its **About** settings and add
 
 ### Run the directory
 
-Requires Python 3.9+ and `curl`.
+Requires Blood 0.0.25, `curl`, and an authenticated GitHub CLI.
 
 ```sh
-python3 web/build.py
-python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
+sh web/build.sh
 ```
 
-Open `http://127.0.0.1:4173`. The build reads the reviewed listings above, the [live Blood Watch snapshot](https://blood-watch.kit-langton.workers.dev/data/latest.json), and public GitHub repositories tagged `awesome-blood-list`. GitHub Search may cap topic results at 1,000. Use `GH_TOKEN` if you hit the unauthenticated API limit. `--watch` and `--tagged` accept local JSON files for an offline build.
+Serve `dist/` with a static file server. The [Blood generator](web/build.blood) combines the reviewed listings above, the [live Blood Watch snapshot](https://blood-watch.kit-langton.workers.dev/data/latest.json), and public repositories tagged `awesome-blood-list`. GitHub Search caps topic results at 1,000. For an offline build, set `WATCH_JSON` and `TAGGED_JSON` to local copies of the snapshot and the GitHub search pages.
 
 To publish, set **Settings → Pages → Source** to **GitHub Actions** and run **Build the directory**. The workflow rebuilds every six hours and after changes to the default branch. The hosted submission form opens a prefilled GitHub issue. Neither the site nor the workflow modifies anyone’s repository topics.
 
