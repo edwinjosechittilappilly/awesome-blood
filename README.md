@@ -94,8 +94,25 @@ Built something with Blood or found a missing package? Fork this repo, add a lin
 
 Broken links and outdated descriptions are welcome fixes. If this list helps you find a project, give that project a star or share it with someone who'd use it.
 
+### Tag your project
+
+If you own a public Blood project on GitHub, edit its **About** settings and add the repository topic [`awesome-blood-list`](https://github.com/topics/awesome-blood-list). This is a GitHub topic, not a Git release tag. The web directory checks this topic on each rebuild. Tagged repositories are shown separately from reviewed entries; open a PR to add a reviewed description and category.
+
+### Run the directory
+
+Requires Python 3.9+ and `curl`.
+
+```sh
+python3 web/build.py
+python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
+```
+
+Open `http://127.0.0.1:4173`. The build reads the reviewed listings above, the [live Blood Watch snapshot](https://blood-watch.kit-langton.workers.dev/data/latest.json), and public GitHub repositories tagged `awesome-blood-list`. GitHub Search may cap topic results at 1,000. Use `GH_TOKEN` if you hit the unauthenticated API limit. `--watch` and `--tagged` accept local JSON files for an offline build.
+
+To publish, set **Settings → Pages → Source** to **GitHub Actions** and run **Build the directory**. The workflow rebuilds every six hours and after changes to `main`. The hosted submission form opens a prefilled GitHub issue. Neither the site nor the workflow modifies anyone’s repository topics.
+
 ## License
 
-The catalog and artwork are under [Apache-2.0](LICENSE). Listed projects keep their own licenses.
+The catalog, website, and artwork are under [Apache-2.0](LICENSE). The automatic directory includes [Blood Watch](https://github.com/anomalyco/blood-watch) metadata under the [MIT license](web/blood-watch-MIT.txt). Listed projects keep their own licenses.
 
 Artwork: [SVG logo](assets/logo.svg) · [Social preview PNG](assets/social-preview.png)

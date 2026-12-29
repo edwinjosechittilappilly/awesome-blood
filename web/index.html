@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search Blood packages and apps, find their source, and share your own Blood project.">
+  <meta property="og:title" content="Awesome Blood">
+  <meta property="og:description" content="Find Blood packages, tools, and apps. Add yours with a GitHub topic or pull request.">
+  <meta property="og:image" content="social-preview.png">
+  <title>Awesome Blood · Package directory</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="directory.css">
+  <script src="directory.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="./"><img src="logo.svg" width="36" height="36" alt=""> Awesome Blood</a>
+      <a class="submit-link" href="#submit">Submit a project</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <section class="intro" aria-labelledby="directory-title">
+      <h1 id="directory-title">The Blood directory</h1>
+      <p>Find a package, see what it does, and go straight to the source. Browse official libraries, community tools, and apps built with <a href="https://blood-lang.org/">Blood</a>.</p>
+    </section>
+    <noscript><p>The searchable directory needs JavaScript. Open <a href="directory.json">the complete JSON index</a> to browse its data.</p></noscript>
+    <section aria-label="Project listings" id="browse">
+      <div class="filters" id="filters" hidden>
+        <label class="search">Search projects<input id="search" type="search" placeholder="Name, use, or owner/repo" autocomplete="off"></label>
+        <label>Category<select id="category"><option value="">All categories</option></select></label>
+        <label>Listing<select id="source"><option value="">All listings</option></select></label>
+      </div>
+      <p class="status" id="status" role="status" hidden></p>
+      <p class="empty" id="empty" hidden>No projects match. <button class="text-button" type="button" id="reset">Clear search and filters</button></p>
+      <ul id="results" class="results" aria-label="Projects"></ul>
+      <button id="more" type="button" class="more" hidden>Show more</button>
+    </section>
+    <section class="submission" id="submit" aria-labelledby="submit-title">
+      <h2 id="submit-title">Submit a project</h2>
+      <p>Anyone can suggest a public repository. Check whether it’s already listed, then send it for review with a link to the Blood source or docs.</p>
+      <form id="check-form" hidden>
+        <label for="project">GitHub repository</label>
+        <div class="form-line">
+          <input id="project" name="project" type="text" placeholder="owner/repo or a GitHub URL" autocomplete="off" spellcheck="false" aria-describedby="check-result" required>
+          <button type="submit">Check listing</button>
+        </div>
+      </form>
+      <p id="check-result" role="status"></p>
+      <div id="submit-actions" hidden>
+        <a id="open-issue" class="more" hidden>Continue on GitHub</a>
+        <div id="local-submission" hidden>
+          <label for="proposal">Proposal to copy from this local preview</label>
+          <textarea id="proposal" rows="5" readonly></textarea>
+        </div>
+      </div>
+      <h3>Own the repository?</h3>
+      <p>In its GitHub <strong>About</strong> settings, add the topic <code>awesome-blood-list</code>. The next index refresh will pick up public, active, non-fork repositories. Tagged projects are marked <strong>Tagged</strong> until reviewed.</p>
+      <a href="https://github.com/search?q=topic%3Aawesome-blood-list+is%3Apublic+archived%3Afalse+fork%3Afalse&amp;type=repositories">Browse tagged repositories on GitHub</a>
+      <p id="contribute-link" hidden>Want to edit a listing directly? <a id="review-link">Read the pull request instructions</a>.</p>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <p>Independent project. Automatic listings use <a href="https://github.com/anomalyco/blood-watch">Blood Watch</a> (<a href="blood-watch-MIT.txt">MIT</a>) and GitHub topic search. A listing isn’t a test or security review.</p>
+    <p id="snapshot"></p>
+    <p><a href="directory.json">JSON index</a> · <a href="LICENSE.txt">Apache-2.0</a></p>
+  </footer>
+</body>
+</html>

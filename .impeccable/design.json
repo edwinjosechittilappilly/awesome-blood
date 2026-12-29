@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-29T06:25:07Z",
+  "title": "Design System: Awesome Blood",
+  "extensions": {
+    "breakpoints": [
+      {"name": "stacked-results", "value": "44rem"},
+      {"name": "stacked-submission", "value": "28rem"}
+    ]
+  },
+  "components": [
+    {
+      "name": "Search field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labeled search field for package or repository queries.",
+      "html": "<label class=\"ds-label\">Search projects<input class=\"ds-field\" type=\"search\" placeholder=\"Name, use, or owner/repo\"></label>",
+      "css": ".ds-label {color:var(--ink,#fff5f2);font:650 1rem/1.6 system-ui;} .ds-field {display:block;margin-top:.3rem;min-height:2.875rem;padding:.55rem .7rem;border-radius:.4rem;border:1px solid var(--line,#75465e);background:var(--raised,#261421);color:var(--ink,#fff5f2);font:inherit;} .ds-field::placeholder {color:var(--muted,#d3b4c1);} .ds-field:focus-visible {outline:2px solid var(--accent,#ff91a1);outline-offset:4px;}"
+    }
+  ]
+}
