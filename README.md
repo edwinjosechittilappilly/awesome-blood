@@ -23,6 +23,7 @@ Blood is [pre-alpha](https://github.com/anomalyco/blood). Check a project's comp
 - [hyper-blood](https://github.com/tunnckoCoreHQ/hyper-blood): Define an API once and generate an HTTP server, OpenAPI docs, an MCP interface, and typed clients.
 - [jsonrpc](https://github.com/anomalyco/blood/tree/dev/pkg/jsonrpc) (official): Encode JSON-RPC 2.0 messages and build clients or servers.
 - [openai-blood](https://github.com/Varethic/openai-blood): Call OpenAI-compatible APIs with typed operations and streaming responses.
+- [Tokiobleeds](https://github.com/yuriharrison/Tokiobleeds): Handle multiple TCP connections in one event loop and set a deadline for each connection.
 
 ### Model Context Protocol (MCP)
 
