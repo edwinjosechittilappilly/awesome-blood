@@ -67,6 +67,7 @@ Blood is [pre-alpha](https://github.com/anomalyco/blood). Check a project's comp
 - [Blood Phone](https://github.com/lusor-ai/blood-phone): Control Android and iPhone devices through a CLI or MCP server written in Blood.
 - [blood-mcp by AndreaGriffiths11](https://github.com/AndreaGriffiths11/blood-mcp): Give coding agents access to Blood diagnostics, guides, and tests through a Blood-written MCP server.
 - [bloodreq](https://github.com/sn41lz/bloodreq): Send HTTP and GraphQL requests or run API collections from a tool written in Blood.
+- [Coldblood](https://github.com/0motionguy/coldblood): Turn web pages, PDFs and Office files into Markdown with engines written in Blood.
 - [Cradle](https://github.com/fairly-certain/cradle): Launch and manage mobile devices and emulators with a native app and CLI written in Blood.
 - [RadSim Blood](https://github.com/MBemera/radsimblood): Run a terminal coding agent compiled from Blood to a native binary.
 
